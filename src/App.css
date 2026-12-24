@@ -71,12 +71,92 @@ body {
 .owner-name {
   color: #ffffff;
   background: var(--grad);
+  border: none;
   border-radius: 999px;
   padding: 0.35rem 0.9rem;
   font-size: 0.9rem;
   font-weight: 700;
   box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
   white-space: nowrap;
+}
+
+.owner-name:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+/* New Year celebration */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -24px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  opacity: 0.95;
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes confetti-fall {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+.celebration-card {
+  text-align: center;
+  cursor: default;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ny-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(236, 72, 153, 0.8);
+}
+
+.ny-love {
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(3rem, 11vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #facc15;
+  text-shadow: 0 0 24px rgba(250, 204, 21, 0.7), 0 6px 0 #be185d;
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
 }
 
 /* Hero */

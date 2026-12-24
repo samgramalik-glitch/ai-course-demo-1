@@ -17,6 +17,16 @@ const FAQS = [
   },
 ]
 
+// Confetti pieces for the New Year celebration. Created once so they stay put across re-renders.
+const CONFETTI_COLORS = ['#7c3aed', '#ec4899', '#06b6d4', '#f59e0b', '#10b981', '#ef4444']
+const CONFETTI = Array.from({ length: 90 }, (_, id) => ({
+  id,
+  left: Math.random() * 100,
+  delay: Math.random() * 2,
+  duration: 2.6 + Math.random() * 2.4,
+  color: CONFETTI_COLORS[id % CONFETTI_COLORS.length],
+}))
+
 const STARTING_MESSAGE = {
   from: 'bot',
   text: 'Hi, I am Sahaay, a demo support assistant. Ask a question or pick an FAQ below.',
@@ -54,6 +64,17 @@ function App() {
   const [busy, setBusy] = useState(false)
   const [faqs, setFaqs] = useState(FAQS)
   const [faqSource, setFaqSource] = useState('demo')
+  const [celebrating, setCelebrating] = useState(false)
+
+  // Let Escape close the celebration.
+  useEffect(() => {
+    if (!celebrating) return
+    function onKeyDown(event) {
+      if (event.key === 'Escape') setCelebrating(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [celebrating])
 
   // Load published FAQs from Supabase. If Supabase isn't configured or fails,
   // the built-in demo FAQs stay on screen.
@@ -105,9 +126,48 @@ function App() {
         <div className="brand">Sahaay</div>
         <div className="header-right">
           <span className="demo-label">Demo data</span>
-          <span className="owner-name">Samgra Malik</span>
+          <button
+            type="button"
+            className="owner-name"
+            onClick={() => setCelebrating(true)}
+            aria-label="Samgra Malik. Click for a New Year surprise"
+          >
+            Samgra Malik
+          </button>
         </div>
       </header>
+
+      {celebrating && (
+        <div
+          className="celebration"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Happy New Year 2027 celebration"
+          onClick={() => setCelebrating(false)}
+        >
+          <div className="confetti" aria-hidden="true">
+            {CONFETTI.map((piece) => (
+              <span
+                key={piece.id}
+                className="confetti-piece"
+                style={{
+                  left: `${piece.left}%`,
+                  animationDelay: `${piece.delay}s`,
+                  animationDuration: `${piece.duration}s`,
+                  background: piece.color,
+                }}
+              />
+            ))}
+          </div>
+          <div className="celebration-card" onClick={(event) => event.stopPropagation()}>
+            <p className="ny-title">Happy New Year 2027! 🎉</p>
+            <p className="ny-love">Love u M@tto</p>
+            <button type="button" onClick={() => setCelebrating(false)}>
+              Close
+            </button>
+          </div>
+        </div>
+      )}
 
       <main>
         <section className="hero">
